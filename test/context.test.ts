@@ -170,6 +170,25 @@ test("parseAgyModelsOutput and buildAgyUsageReport initialize plan models and qu
   ]
 
   assert.match(detectPlanTier(quotaGroups), /Pro Plan/)
+  const sharedPools = [
+    {
+      name: "Gemini Models",
+      buckets: [
+        { id: "gemini-weekly", name: "Weekly", window: "weekly", remainingFraction: 0.69 },
+        { id: "gemini-5h", name: "5h", window: "5h", remainingFraction: 0.37 },
+      ],
+    },
+    {
+      name: "Claude and GPT models",
+      buckets: [
+        { id: "3p-weekly", name: "Weekly", window: "weekly", remainingFraction: 0.5 },
+        { id: "3p-5h", name: "5h", window: "5h", remainingFraction: 0 },
+      ],
+    },
+  ]
+  assert.doesNotMatch(detectPlanTier(sharedPools), /Ultra/i)
+  assert.match(detectPlanTier(sharedPools), /Shared Gemini \+ Claude\/GPT Pools/)
+  assert.match(detectPlanTier(sharedPools, "pro"), /^Pro Plan/)
   const hStatus = evaluateModelQuotaStatus(hydrogen, quotaGroups)
   assert.equal(hStatus.available, false)
   assert.match(hStatus.displayName, /0% limit/)

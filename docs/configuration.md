@@ -73,6 +73,7 @@ Pass plugin options in `opencode.jsonc` using the object plugin syntax:
         "defaultModel": "gemini-4-hydrogen",
         "defaultVariant": "medium",
         "defaultToolModel": "gemini-4-hydrogen-medium",
+        "planTier": "pro",
         "timeoutSeconds": 600,
         "swarmTimeoutSeconds": 0,
         "mode": "accept-edits",
@@ -96,6 +97,7 @@ Pass plugin options in `opencode.jsonc` using the object plugin syntax:
 | `defaultModel` | `string` | `"gemini-4-hydrogen"` | Default `agy/*` model ID selected when `/agy` runs. |
 | `defaultVariant` | `string` | `"medium"` | Effort variant selected by `/agy` when supported by `defaultModel`. |
 | `defaultToolModel` | `string` | Derived (`gemini-4-hydrogen-medium`) | Default CLI model passed to `agy -p` by the `agy` delegation tool. |
+| `planTier` | `string` | `undefined` | Optional plan label override (e.g. `"pro"`, `"ultra"`, `"free"`) for `/usage` and the right-sidebar badge when `agy /usage` uses shared pools without exposing a tier name. |
 | `timeoutSeconds` | `number` | `600` | Print timeout in seconds (`0` disables `--print-timeout`). |
 | `swarmTimeoutSeconds` | `number` | `0` | Print timeout in seconds used on `/swarm` and active-swarm turns (`0` waits until the swarm completes). |
 | `mode` | `"accept-edits" \| "auto" \| "plan"` | `"accept-edits"` | Execution mode passed via `--mode` on primary non-read-only `agy/*` runs. |

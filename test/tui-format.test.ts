@@ -80,6 +80,15 @@ test("buildUsageSnapshotDto and parseUsageSnapshotDto round-trip quota snapshot"
   })
   assert.equal(parsed.quotaGroups[1]?.remainingPct, 0)
   assert.equal(formatPlanBadge(parsed), "PRO · 950cr")
+  assert.equal(
+    formatPlanBadge({
+      planTier: "Antigravity Plan (Shared Gemini + Claude/GPT Pools)",
+      remainingCredits: 0,
+      quotaGroups: [],
+      updatedAt: "",
+    }),
+    "AGY · 0cr",
+  )
   assert.equal(formatHeaderTitle(parsed, 42), "Antigravity (PRO · 950cr)")
   assert.equal(formatHeaderTitle(parsed, 32), "AGY (PRO · 950cr)")
 })
@@ -205,6 +214,10 @@ test("parseAgentsSnapshotDto and swarm/subagent sidebar formatters adapt to widt
 
   assert.equal(shortAgentModelLabel("gemini-4-hydrogen-xhigh", true), "H2 XH")
   assert.equal(shortAgentModelLabel("gemini-4-hydrogen-xhigh", false), "Hydrogen (XHigh)")
+  assert.equal(shortAgentModelLabel("gemini-4-carbon-medium", false), "Carbon (Med)")
+  assert.equal(shortAgentModelLabel("gemini-4-neon-high", false), "Neon (High)")
+  assert.equal(shortAgentModelLabel("gemini-pro-orchestrator", false), "Orch Carbon")
+  assert.equal(shortAgentModelLabel("gemini-pro-orchestrator-neon", false), "Orch Neon")
   assert.equal(agentStatusSymbol("working"), "●")
   assert.equal(formatAgentStatusLabel("blocked", "AskQuestion"), "Blocked · AskQuestion")
   assert.equal(formatCompactAgentTokens(18400), "18k")

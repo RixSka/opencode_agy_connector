@@ -782,8 +782,18 @@ export function evaluateModelQuotaStatus(
   }
 }
 
-/** Infer the user's Antigravity plan tier from `/usage` quota group structure. */
-export function detectPlanTier(quotaGroups: readonly AgyQuotaGroup[]): string {
+/** Format an explicit `planTier` override or infer the user's Antigravity plan tier from `/usage`. */
+export function detectPlanTier(
+  quotaGroups: readonly AgyQuotaGroup[],
+  planTierOverride?: string,
+): string {
+  const override = planTierOverride?.trim()
+  if (override) {
+    if (/^pro$/i.test(override)) return "Pro Plan (Shared Gemini + Claude/GPT Pools)"
+    if (/^ultra$/i.test(override)) return "Ultra Plan (Shared Gemini + Claude/GPT Pools)"
+    if (/^free$/i.test(override)) return "Free Plan"
+    return override
+  }
   const argonGroup = quotaGroups.find(
     (g) =>
       g.name.toLowerCase().includes("argon") ||
@@ -793,7 +803,7 @@ export function detectPlanTier(quotaGroups: readonly AgyQuotaGroup[]): string {
     return "Pro Plan (Separate Argon + Gemini + Claude/GPT Pools)"
   }
   if (quotaGroups.length > 0) {
-    return "Ultra / Shared Pool Plan"
+    return "Antigravity Plan (Shared Gemini + Claude/GPT Pools)"
   }
   return "Antigravity Plan"
 }
@@ -812,6 +822,7 @@ export async function discoverPlanCatalog(
   workspaceDir: string,
   env: Record<string, string>,
   preferredDefaultModel: string,
+  planTierOverride?: string,
 ): Promise<AgyPlanCatalog> {
   const [modelsRes, quotaGroups, creditsRes] = await Promise.all([
     runAgyBuffered(agyBin, ["models"], workspaceDir, env, 5).catch(() => undefined),
@@ -839,7 +850,7 @@ export async function discoverPlanCatalog(
     }
   }
 
-  const planTier = detectPlanTier(quotaGroups)
+  const planTier = detectPlanTier(quotaGroups, planTierOverride)
 
   // Choose recommended model: keep preferredDefaultModel if available & has quota; otherwise pick first model with >0% quota
   const preferredSpec = models.find((m) => m.id === preferredDefaultModel) ?? models[0]
@@ -872,6 +883,7 @@ export async function buildAgyUsageReport(params: {
   readonly workspaceDir: string
   readonly env: Record<string, string>
   readonly preferredDefaultModel: string
+  readonly planTierOverride?: string
   readonly catalog?: AgyPlanCatalog
 }): Promise<{ readonly report: string; readonly catalog: AgyPlanCatalog }> {
   const catalog =
@@ -881,6 +893,7 @@ export async function buildAgyUsageReport(params: {
       params.workspaceDir,
       params.env,
       params.preferredDefaultModel,
+      params.planTierOverride,
     ))
 
   const activeSpec =

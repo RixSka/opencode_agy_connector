@@ -33,6 +33,22 @@ export interface AgyModelSpec {
 
 export const AGY_MODEL_SPECS: readonly AgyModelSpec[] = [
   {
+    id: "gemini-4-neon",
+    name: "Gemini 4 Neon (Antigravity)",
+    variants: ["low", "medium", "high", "xhigh"],
+    defaultVariant: "medium",
+    contextWindow: 1_000_000,
+    maxOutputTokens: 64_000,
+  },
+  {
+    id: "gemini-4-carbon",
+    name: "Gemini 4 Carbon (Antigravity)",
+    variants: ["low", "medium", "high"],
+    defaultVariant: "medium",
+    contextWindow: 1_000_000,
+    maxOutputTokens: 64_000,
+  },
+  {
     id: "gemini-4-hydrogen",
     name: "Gemini 4 Hydrogen (Antigravity)",
     variants: ["low", "medium", "high", "xhigh"],
@@ -53,6 +69,24 @@ export const AGY_MODEL_SPECS: readonly AgyModelSpec[] = [
     name: "Gemini 3.8 Flash (Antigravity)",
     variants: ["low", "medium", "high"],
     defaultVariant: "medium",
+    contextWindow: 1_000_000,
+    maxOutputTokens: 64_000,
+  },
+  {
+    id: "gemini-pro-orchestrator-neon",
+    name: "Orchestrator Neon (Antigravity)",
+    contextWindow: 1_000_000,
+    maxOutputTokens: 64_000,
+  },
+  {
+    id: "gemini-pro-orchestrator",
+    name: "Orchestrator Carbon (Antigravity)",
+    contextWindow: 1_000_000,
+    maxOutputTokens: 64_000,
+  },
+  {
+    id: "gemini-pro-orchestrator-argon",
+    name: "Orchestrator Argon (Antigravity)",
     contextWindow: 1_000_000,
     maxOutputTokens: 64_000,
   },
@@ -97,6 +131,7 @@ export interface AgyConnectorConfig {
   readonly defaultModel: string
   readonly defaultVariant?: string
   readonly defaultToolModel: string
+  readonly planTier?: string
   readonly timeoutSeconds: number
   readonly swarmTimeoutSeconds: number
   readonly mode: AgyExecutionMode
@@ -201,6 +236,9 @@ export function parseConnectorConfig(rawOptions: Record<string, unknown> | undef
       ? opts.defaultToolModel.trim()
       : resolveProviderCliModel(rawModel, defaultVariant)
 
+  const planTier =
+    typeof opts.planTier === "string" && opts.planTier.trim() ? opts.planTier.trim() : undefined
+
   const timeoutSeconds =
     typeof opts.timeoutSeconds === "number" && Number.isFinite(opts.timeoutSeconds)
       ? Math.max(0, Math.floor(opts.timeoutSeconds))
@@ -229,6 +267,7 @@ export function parseConnectorConfig(rawOptions: Record<string, unknown> | undef
     defaultModel: rawModel,
     defaultVariant,
     defaultToolModel,
+    ...(planTier ? { planTier } : {}),
     timeoutSeconds,
     swarmTimeoutSeconds,
     mode,

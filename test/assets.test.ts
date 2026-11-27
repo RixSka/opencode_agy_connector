@@ -19,6 +19,7 @@ test("parseConnectorConfig normalizes options with safe fallbacks", () => {
   assert.equal(defaults.defaultModel, "gemini-4-hydrogen")
   assert.equal(defaults.defaultVariant, "medium")
   assert.equal(defaults.defaultToolModel, "gemini-4-hydrogen-medium")
+  assert.equal(defaults.planTier, undefined)
   assert.equal(defaults.timeoutSeconds, 600)
   assert.equal(defaults.swarmTimeoutSeconds, 0)
   assert.equal(defaults.mode, "accept-edits")
@@ -34,6 +35,7 @@ test("parseConnectorConfig normalizes options with safe fallbacks", () => {
     binaryPath: "/opt/bin/agy",
     defaultModel: "gemini-3.8-flash",
     defaultVariant: "low",
+    planTier: "pro",
     timeoutSeconds: 120,
     swarmTimeoutSeconds: 900,
     mode: "auto",
@@ -47,6 +49,7 @@ test("parseConnectorConfig normalizes options with safe fallbacks", () => {
   assert.equal(custom.defaultModel, "gemini-3.8-flash")
   assert.equal(custom.defaultVariant, "low")
   assert.equal(custom.defaultToolModel, "gemini-3.8-flash-low")
+  assert.equal(custom.planTier, "pro")
   assert.equal(custom.timeoutSeconds, 120)
   assert.equal(custom.swarmTimeoutSeconds, 900)
   assert.equal(custom.mode, "auto")

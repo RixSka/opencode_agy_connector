@@ -92,7 +92,11 @@ export function formatPlanBadge(snapshot: AgyUsageSnapshotDto | null): string {
   else if (/\bultra\b/i.test(rawTier)) tier = "ULTRA"
   else if (/\bfree\b/i.test(rawTier)) tier = "FREE"
   else if (/\bstandard\b/i.test(rawTier)) tier = "STD"
-  else if (rawTier && rawTier !== "Antigravity Plan" && rawTier !== "unknown") {
+  else if (
+    rawTier &&
+    !/^(?:antigravity|shared)\b/i.test(rawTier) &&
+    rawTier !== "unknown"
+  ) {
     tier = rawTier.split(/\s+/)[0]!.toUpperCase().slice(0, 6)
   }
   const creds = snapshot.remainingCredits !== null ? ` · ${snapshot.remainingCredits}cr` : ""
@@ -324,8 +328,12 @@ export function shortAgentModelLabel(modelId: string, compact = false): string {
           : ""
 
   let base = m.replace(/-(low|medium|high|xhigh|max)$/i, "")
+  if (/orchestrator-neon/i.test(base)) return "Orch Neon"
+  if (/^gemini-pro-orchestrator$/i.test(base)) return "Orch Carbon"
   if (/orchestrator/i.test(base)) return "Orch Argon"
-  if (/hydrogen/i.test(base)) base = compact ? "H2" : "Hydrogen"
+  if (/neon/i.test(base)) base = "Neon"
+  else if (/carbon/i.test(base)) base = "Carbon"
+  else if (/hydrogen/i.test(base)) base = compact ? "H2" : "Hydrogen"
   else if (/argon/i.test(base)) base = "Argon"
   else if (/flash/i.test(base)) base = "Flash"
   else if (/opus/i.test(base)) base = "Opus 5.5"

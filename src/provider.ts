@@ -455,6 +455,7 @@ export async function registerAgyProvider(
     workspaceDir,
     startupEnv,
     config.defaultModel,
+    config.planTier,
   )
   let lastCatalogRefreshAt = Date.now()
   let pendingRefreshPromise: Promise<AgyPlanCatalog> | null = null
@@ -505,7 +506,13 @@ export async function registerAgyProvider(
       try {
         const env = buildSanitizedEnv()
         const agyBin = resolveAgyBinary(config.binaryPath, env)
-        const next = await discoverPlanCatalog(agyBin, workspaceDir, env, config.defaultModel)
+        const next = await discoverPlanCatalog(
+          agyBin,
+          workspaceDir,
+          env,
+          config.defaultModel,
+          config.planTier,
+        )
         if (next.quotaGroups.length > 0 || currentCatalog.quotaGroups.length === 0) {
           currentCatalog = next
           lastCatalogRefreshAt = Date.now()
@@ -680,6 +687,7 @@ export async function registerAgyProvider(
             workspaceDir,
             env,
             preferredDefaultModel: config.defaultModel,
+            planTierOverride: config.planTier,
           })
           currentCatalog = catalog
           lastCatalogRefreshAt = Date.now()

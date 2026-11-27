@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.1 - 2026-11-27
+
+### Added
+- Added `Gemini 4 Neon`, `Gemini 4 Carbon`, and the updated `Orchestrator` (`Neon`, `Carbon`, `Argon`) models to `AGY_MODEL_SPECS`, `README.md`, and compact sidebar model labels (`shortAgentModelLabel`).
+- Added optional `planTier` plugin option (`opencode.jsonc`) to override the `/usage` and right-sidebar plan badge when `agy /usage` uses shared pools without exposing a tier string.
+
+### Fixed
+- Stopped misclassifying shared-pool consumer accounts as `"Ultra / Shared Pool Plan"` (`ULTRA`) after Antigravity merged Argon/Carbon/Neon/Hydrogen/Flash into a single `Gemini Models` pool; now defaults to `"Antigravity Plan (Shared Gemini + Claude/GPT Pools)"` (`AGY`) unless a separate Argon pool or explicit `planTier` override is present.
+
 ## 1.4.0 - 2026-11-18
 
 ### Added

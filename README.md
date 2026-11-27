@@ -167,10 +167,14 @@ opencode service restart
 
 | OpenCode ID | Variants |
 | --- | --- |
+| `agy/gemini-4-neon` | `low`, `medium`, `high`, `xhigh` |
+| `agy/gemini-4-carbon` | `low`, `medium`, `high` |
 | `agy/gemini-4-hydrogen` | `low`, `medium`, `high`, `xhigh` |
 | `agy/gemini-4-argon` | `low`, `medium`, `high` |
 | `agy/gemini-3.8-flash` | `low`, `medium`, `high` |
-| `agy/gemini-pro-orchestrator-g1-pro` | — |
+| `agy/gemini-pro-orchestrator-neon` | — |
+| `agy/gemini-pro-orchestrator` | — |
+| `agy/gemini-pro-orchestrator-argon` | — |
 | `agy/claude-opus-5-5` | `low`, `medium`, `high` |
 | `agy/claude-sonnet-5-5` | `low`, `medium`, `high` |
 | `agy/gpt-oss-120b-medium` | — |
